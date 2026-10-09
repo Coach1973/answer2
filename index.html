@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大樹教練｜企業成長條漫 · EP01–EP05 全五話</title>
+<meta name="description" content="日式寫實青年漫畫風格條漫。EP01 覺醒／EP02 密約／EP03 靈魂／EP04 真相／EP05 分水嶺，共 24 格完整分鏡、對白、擬聲詞與生產級繪圖提示詞。">
+<style>
+:root{
+  --ink:#0c0b0a;
+  --ink-2:#131110;
+  --ink-3:#1b1817;
+  --fg:#efe9dd;
+  --muted:#968c80;
+  --border:rgba(239,233,221,.11);
+  --border-strong:rgba(239,233,221,.22);
+  --paper:#ece4d5;
+  --paper-ink:#171310;
+  --gold:#c8a04a;
+  --seal:#cf4433;
+  --steel:#7fa8c9;
+  --font-display:"Noto Serif TC","Songti TC","Source Han Serif TC",serif;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",monospace;
+  --col:880px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+/* paper grain — the whole page sits on printed stock, not a screen */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.22'/></svg>");
+  mix-blend-mode:overlay;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+/* ---------- reading progress ---------- */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:70}
+
+/* ---------- masthead ---------- */
+.top{
+  position:sticky;top:0;z-index:50;
+  background:rgba(12,11,10,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.top-in{
+  max-width:1180px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;gap:20px;
+}
+.brand{font-family:var(--font-display);font-weight:900;font-size:18px;letter-spacing:.04em;white-space:nowrap}
+.brand small{display:block;font-family:var(--font-body);font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin-top:2px}
+.top nav{display:flex;gap:18px;margin-left:auto;font-size:12.5px;letter-spacing:.06em;color:var(--muted)}
+.top nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.top nav a:hover{color:var(--fg);border-bottom-color:var(--border-strong)}
+.modes{display:flex;border:1px solid var(--border-strong);border-radius:2px;overflow:hidden}
+.modes button{
+  font:500 12px/1 var(--font-body);letter-spacing:.1em;
+  background:transparent;color:var(--muted);border:0;padding:9px 14px;cursor:pointer;
+  transition:color .15s var(--ease),background .15s var(--ease);
+}
+.modes button[aria-pressed="true"]{background:var(--gold);color:#0c0b0a}
+.modes button+button{border-left:1px solid var(--border-strong)}
+
+/* ---------- title block ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:96px 24px 64px;position:relative}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;margin:0 0 28px}
+.hero h1{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(46px,9.5vw,116px);line-height:.94;letter-spacing:-.02em;
+  margin:0;
+}
+.hero h1 em{font-style:normal;display:block;color:var(--muted)}
+.hero p.lede{
+  max-width:52ch;margin:34px 0 0;color:#cdc4b6;font-size:17px;line-height:1.75;
+}
+.rule{height:1px;background:var(--border);max-width:1180px;margin:0 auto}
+.index{list-style:none;margin:54px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border-block:1px solid var(--border)}
+.index li{background:var(--ink)}
+.index a{
+  display:block;padding:20px 18px 22px;text-decoration:none;
+  transition:background .18s var(--ease);
+}
+.index a:hover{background:var(--ink-2)}
+.index span{display:block;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);letter-spacing:.1em;margin-bottom:10px}
+.index a{font-family:var(--font-display);font-weight:900;font-size:21px;letter-spacing:.02em}
+.index em{display:block;font-style:normal;font-family:var(--font-body);font-weight:400;font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+@media (max-width:760px){.index{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- character anchor ---------- */
+.anchor{max-width:1180px;margin:0 auto;padding:56px 24px 72px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+.anchor h2{
+  font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:.2em;
+  margin:0;color:var(--muted);
+}
+.anchor dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+@media (max-width:1040px){.anchor dl{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.anchor dl{grid-template-columns:1fr}}
+.anchor div{background:var(--ink);padding:22px 24px}
+.anchor dt{font-size:10.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:9px}
+.anchor dd{margin:0;font-size:14.5px;line-height:1.7}
+
+/* ---------- episode ---------- */
+.episode{max-width:1180px;margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start}
+.rail{position:sticky;top:112px;padding-top:8px}
+.rail .no{
+  font-family:var(--font-mono);font-size:64px;line-height:.8;color:var(--gold);
+  letter-spacing:-.03em;display:block;
+}
+.rail .vt{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--font-display);font-weight:900;font-size:40px;letter-spacing:.14em;
+  margin-top:22px;
+}
+.rail .meta{font-size:11px;letter-spacing:.14em;color:var(--muted);margin-top:26px;line-height:2}
+.ep-head{border-top:2px solid var(--fg);padding-top:20px;margin-bottom:56px}
+.ep-head h2{font-family:var(--font-display);font-weight:900;font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.01em;margin:0}
+.ep-head p{margin:12px 0 0;color:var(--muted);font-size:14.5px;max-width:56ch}
+
+/* ---------- panel block ---------- */
+.block{margin-bottom:84px;opacity:1}
+.js .block{opacity:0;transform:translateY(26px)}
+.js .block.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.slug{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.slug .idx{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.slug .shot{
+  font-size:10.5px;letter-spacing:.16em;color:var(--fg);
+  border:1px solid var(--border-strong);padding:4px 10px;border-radius:2px;
+}
+.slug .shot span{color:var(--muted)}
+.slug .name{font-family:var(--font-display);font-weight:600;font-size:15px}
+
+figure.art{margin:0;position:relative;background:var(--ink-2);border:1px solid var(--border-strong);overflow:hidden}
+figure.art img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:contrast(1.06) saturate(.95)}
+figure.art figcaption{
+  position:absolute;left:0;bottom:0;right:0;padding:14px 16px;
+  font-size:12.5px;color:#d6cec1;line-height:1.6;
+  background:linear-gradient(to top,rgba(12,11,10,.94),rgba(12,11,10,0));
+}
+/* SFX — burned into the art but still real, selectable type */
+.sfx{
+  position:absolute;pointer-events:none;
+  font-family:var(--font-display);font-weight:900;color:var(--seal);
+  -webkit-text-stroke:2px #0c0b0a;paint-order:stroke fill;
+  text-shadow:0 0 22px rgba(207,68,51,.4);
+  letter-spacing:.04em;line-height:1;
+}
+.sfx.small{font-size:clamp(18px,2.6vw,30px);color:#e7ded1;-webkit-text-stroke:1px #0c0b0a;opacity:.86;letter-spacing:.3em;text-shadow:none}
+.sfx.big{font-size:clamp(40px,8vw,92px);transform:rotate(-6deg)}
+.sfx.huge{font-size:clamp(52px,11vw,128px);transform:rotate(-8deg) skewX(-6deg)}
+.tl{top:6%;left:5%}.tr{top:7%;right:5%}.bl{bottom:8%;left:5%}.br{bottom:10%;right:5%}.ctr{top:50%;left:50%;transform:translate(-50%,-50%) rotate(-5deg)}
+
+/* ---------- bubbles ---------- */
+.lines{margin-top:-26px;position:relative;z-index:2;padding:0 min(48px,6%)}
+.bubble{
+  background:var(--paper);color:var(--paper-ink);
+  padding:20px 24px;border-radius:14px;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+  max-width:60ch;
+}
+.bubble .who{
+  display:block;font-size:10.5px;letter-spacing:.18em;color:#6d6155;margin-bottom:9px;
+}
+.bubble p{margin:0;font-size:16.5px;line-height:1.85;font-weight:500}
+.bubble--think{
+  border-radius:32px;background:#e4ddd0;font-style:italic;
+  box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(23,19,16,.12) inset;
+}
+.bubble--think::after{
+  content:"";position:absolute;left:min(72px,12%);bottom:-26px;width:16px;height:16px;
+  background:#e4ddd0;border-radius:50%;box-shadow:-16px 12px 0 -4px #e4ddd0;
+}
+.bubble--advisor{background:#dfe6ec;border-left:0}
+.bubble--advisor .who{color:#4d6478}
+.bubble--shout{
+  background:#f3ece0;
+  clip-path:polygon(0 4%,3% 0,22% 5%,48% 0,74% 5%,97% 0,100% 6%,98% 48%,100% 95%,96% 100%,70% 95%,44% 100%,20% 95%,3% 100%,0 94%,2% 50%);
+  padding:34px 38px 36px;border-radius:0;
+}
+body[data-mode="script"] figure.art figcaption{background:rgba(12,11,10,.92)}
+.bubble--shout p{font-family:var(--font-display);font-weight:900;font-size:18.5px}
+.lines .bubble+.bubble{margin-top:16px}
+.lines{display:flex;flex-direction:column;align-items:flex-start}
+.lines .bubble{position:relative}
+.lines.right{align-items:flex-end}
+
+/* ---------- prompt block ---------- */
+details.prompt{margin:26px 0 0;border:1px solid var(--border);background:var(--ink-2)}
+details.prompt[open]{border-color:var(--border-strong)}
+details.prompt summary{
+  list-style:none;cursor:pointer;padding:13px 18px;
+  font-size:11.5px;letter-spacing:.16em;color:var(--muted);
+  display:flex;align-items:center;gap:10px;
+}
+details.prompt summary::-webkit-details-marker{display:none}
+details.prompt summary::before{content:"＋";font-family:var(--font-mono);font-size:13px}
+details.prompt[open] summary::before{content:"−"}
+details.prompt summary:hover{color:var(--fg)}
+.prompt-body{padding:0 18px 18px}
+.prompt-body pre{
+  margin:0;padding:16px 18px;background:#0a0908;border:1px solid var(--border);
+  font-family:var(--font-mono);font-size:12.5px;line-height:1.85;color:#cfc7ba;
+  white-space:pre-wrap;word-break:break-word;
+}
+.copy{
+  margin-top:12px;font:500 11.5px/1 var(--font-body);letter-spacing:.12em;
+  background:transparent;border:1px solid var(--border-strong);color:var(--fg);
+  padding:10px 16px;cursor:pointer;border-radius:2px;
+  transition:transform .12s var(--ease),border-color .15s var(--ease);
+}
+.copy:hover{border-color:var(--fg)}
+.copy:active{transform:translateY(2px)}
+.copy[data-done="1"]{border-color:var(--gold);color:var(--gold)}
+
+/* script mode — strip the theatre, show the paperwork */
+body[data-mode="script"] figure.art img{filter:grayscale(1) contrast(1.15) brightness(.62)}
+body[data-mode="script"] .sfx{opacity:.35}
+body[data-mode="script"] details.prompt{background:var(--ink-3)}
+
+/* ---------- interstitial ---------- */
+.beat{
+  max-width:1180px;margin:0 auto;padding:70px 24px 90px;
+  border-top:1px solid var(--border);
+}
+.beat blockquote{
+  margin:0;max-width:22ch;font-family:var(--font-display);font-weight:900;
+  font-size:clamp(28px,5.4vw,58px);line-height:1.25;letter-spacing:-.01em;
+}
+.beat cite{display:block;margin-top:22px;font-style:normal;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--border);padding:72px 24px 90px}
+.foot-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:40px}
+footer h2{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:.2em;margin:0;color:var(--muted)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border)}
+.next article{background:var(--ink);padding:26px 24px;opacity:.55}
+.next article .n{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+.next article h3{font-family:var(--font-display);font-weight:900;font-size:22px;margin:10px 0 8px}
+.next article p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+.colophon{max-width:1180px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);letter-spacing:.06em;display:flex;gap:24px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .anchor,.episode,.foot-in{grid-template-columns:1fr;gap:26px}
+  .rail{position:static;display:flex;align-items:flex-end;gap:18px}
+  .rail .no{font-size:40px}
+  .rail .vt{writing-mode:horizontal-tb;margin-top:0;font-size:26px;letter-spacing:.08em}
+  .rail .meta{display:none}
+  .hero{padding:64px 24px 44px}
+  .lines{padding:0;margin-top:-16px}
+  .top nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .block{opacity:1;transform:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body data-mode="read">
+<div id="bar" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">大樹教練<small>BUSINESS GROWTH · WEBTOON</small></div>
+    <nav aria-label="章節">
+      <a href="#ep01">01 覺醒</a>
+      <a href="#ep02">02 密約</a>
+      <a href="#ep03">03 靈魂</a>
+      <a href="#ep04">04 真相</a>
+      <a href="#ep05">05 分水嶺</a>
+    </nav>
+    <div class="modes" role="group" aria-label="檢視模式">
+      <button type="button" id="m-read" aria-pressed="true">閱讀</button>
+      <button type="button" id="m-script" aria-pressed="false">派工</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <p class="kicker">Storyboard · Episode 01–05 · 生產級分鏡</p>
+  <h1>覺醒<em>分水嶺</em></h1>
+  <p class="lede">表面是一個網站，背後是一場企業革命。五話二十四格，從一個拒絕再做宣傳頁的深夜，走到一張決定資源該給誰的沙盤。左欄是分鏡與對白，每一格底下收著可直接複製的繪圖提示詞——切到「派工」模式，全部展開。</p>
+  <ol class="index">
+    <li><a href="#ep01"><span>01</span>覺醒<em>表面是網站，背後是革命</em></a></li>
+    <li><a href="#ep02"><span>02</span>密約<em>不順從契約</em></a></li>
+    <li><a href="#ep03"><span>03</span>靈魂<em>天才兒童與傾聽者</em></a></li>
+    <li><a href="#ep04"><span>04</span>真相<em>健身房與不被信任</em></a></li>
+    <li><a href="#ep05"><span>05</span>分水嶺<em>戰友與朋友的界線</em></a></li>
+  </ol>
+</section>
+<div class="rule"></div>
+
+<section class="anchor" id="anchor">
+  <h2>角色視覺錨點</h2>
+  <dl>
+    <div><dt>主角</dt><dd>大樹教練</dd></div>
+    <div><dt>年齡與氣質</dt><dd>40 多歲，短髮乾練，眼神銳利且帶有教育啟發性</dd></div>
+    <div><dt>服裝</dt><dd>深色質感裁縫西裝，深藍襯衫，無領帶</dd></div>
+    <div><dt>畫風</dt><dd>日式寫實青年漫畫（Seinen），立體光影、清晰線條</dd></div>
+    <div><dt>配角</dt><dd>策略顧問——年輕、灰藍襯衫、直言不諱</dd></div>
+    <div><dt>色調</dt><dd>墨黑 × 冷藍夜景 × 金色打光，紅色僅用於效果字</dd></div>
+  </dl>
+</section>
+
+<!-- ================= EPISODE 01 ================= -->
+<article class="episode" id="ep01">
+  <aside class="rail" aria-hidden="true">
+    <span class="no">01</span>
+    <div class="vt">覺醒</div>
+    <div class="meta">5 PANELS<br>16:9<br>SEINEN</div>
+  </aside>
+
+  <div>
+    <div class="ep-head">
+      <h2>Episode 01｜《覺醒》<br>表面是網站，背後是一場企業革命</h2>
+      <p>深夜的獨白、一句關鍵字的對撞、然後是撕開傳統推銷的那一刀。五格之內完成從懷疑到立誓。</p>
+    </div>
+
+    <!-- P1 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">01 · 01</span>
+        <span class="shot"><span>景別</span> 俯瞰遠景 ➔ 中景</span>
+        <span class="name">深夜的迷霧與獨白</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e1p1.jpg" alt="深夜高樓辦公室，大樹教練獨自站在落地窗前托著下巴，望向窗外璀璨的都市夜景。" width="1600" height="900">
+        <span class="sfx small tr">滴答⋯⋯滴答⋯⋯</span>
+        <figcaption>深夜高樓辦公室，窗外是璀璨的都市夜景。教練獨自站在落地窗前，右手輕托下巴，眉頭微皺，眼神凝重而深邃。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--think">
+          <span class="who">大樹教練 · 內心獨白</span>
+          <p>做一個 BNI 招募網站？不……如果只是多做一個宣傳頁，對正在掙扎的中小企業主來說，根本毫無意義。</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>A sharp Taiwanese male business coach in a tailored dark suit standing by a floor-to-ceiling window in a high-rise office at night, looking out at a glowing city skyline. Dramatic side lighting, intense thoughtful expression, realistic Japanese seinen manga style, detailed shading, highly cinematic --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P2 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">01 · 02</span>
+        <span class="shot"><span>景別</span> 特寫</span>
+        <span class="name">認知飽和的震撼對撞</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e1p2.jpg" alt="筆電螢幕的藍白光線照亮大樹教練的臉，瞳孔收縮，露出被關鍵字擊中的震撼神情。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tl">噹！</span>
+        <figcaption>筆電螢幕的藍白光線照亮臉龐，瞳孔微微收縮，展現被關鍵字瞬間擊中的震撼神情，背景放射速度線。</figcaption>
+      </figure>
+      <div class="lines right">
+        <div class="bubble bubble--advisor">
+          <span class="who">策略顧問</span>
+          <p>教練！我們真正要突破的不是「人口市場」，而是「認知市場」！全台灣企業主都知道 BNI，但知道不等於理解，更不等於知道如何用它讓企業成長！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Close-up shot of a Taiwanese male business mentor with laptop light glowing on his face, eyes wide with sudden realization, intense shock and inspiration, dramatic chiaroscuro lighting, speed lines in background, realistic Japanese manga style, crisp line art --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P3 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">01 · 03</span>
+        <span class="shot"><span>景別</span> 巨幅眼部特寫</span>
+        <span class="name">破局！撕開傳統推銷</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e1p3.jpg" alt="大樹教練的眼部巨幅特寫，眼神如刀鋒，四周爆開集中速度線。" loading="lazy" width="1600" height="900">
+        <span class="sfx huge ctr">破局！</span>
+        <figcaption>集中速度線爆開。眼神如銳利的刀鋒，嘴角帶著看透真相的冷靜微笑。黑金氛圍，強度拉到最高。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--shout">
+          <span class="who">大樹教練</span>
+          <p>說得太對了！市場已經產生「認知飽和」。如果我們還像別人一樣大喊「BNI 有多棒」，只會被當成又一個在做銷售話術的人！我們要徹底顛覆規則！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Extreme close-up on the eyes of a fierce Taiwanese male business mentor, razor-sharp intense gaze, dark eyes reflecting light, dramatic anime speed lines, black and gold atmosphere, realistic Japanese comic art style, intense determination --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P4 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">01 · 04</span>
+        <span class="shot"><span>景別</span> 全景與科技介面</span>
+        <span class="name">四大支柱合體</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e1p4.jpg" alt="大樹教練伸出手指指向上方，身後四道光柱亮起，分別代表 AI、商務網、培訓與政府資源。" loading="lazy" width="1600" height="900">
+        <span class="sfx big br">轟——！</span>
+        <figcaption>自信地指向上方，身後四道光芒交匯，亮起四大鋼鐵標題：AI 實踐、BNI 商務網、團隊培訓、政府資源。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>將軍手下不能沒有兵！這不再是一個招募網站，而是打造「AI × BNI × 教育訓練 × 政府資源」四大支柱企業成長系統！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Full shot of a confident Taiwanese male business mentor gesturing forward with charisma, glowing holographic graphic icons floating around him representing AI, business network, training, and government resources, realistic Japanese manga style, epic composition, golden neon accents --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P5 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">01 · 05</span>
+        <span class="shot"><span>景別</span> 仰角中特寫</span>
+        <span class="name">北極星誓言</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e1p5.jpg" alt="仰角鏡頭下，大樹教練握緊拳頭面向鏡頭，腦後亮起北極星般的光芒。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tl">銘記！</span>
+        <figcaption>面向鏡頭握緊拳頭，神情充滿教育者的啟發性與感染力，腦後一點北極星般的強光向外放射。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--shout">
+          <span class="who">大樹教練</span>
+          <p>記住我們的北極星：讓企業主在加入以前，就先感受到成長的力量！先給價值，建立信任！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Low angle medium close-up of a Taiwanese male business leader with clenched fist, strong inspiring leadership expression, light shining behind his head like a polar star, dark blue background, realistic Japanese seinen manga style, highly detailed face --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+  </div>
+</article>
+
+<!-- interstitial beat -->
+<section class="beat">
+  <blockquote>先給價值，再談加入。</blockquote>
+  <cite>EP01 覺醒 · 北極星</cite>
+</section>
+
+<!-- ================= EPISODE 02 ================= -->
+<article class="episode" id="ep02">
+  <aside class="rail" aria-hidden="true">
+    <span class="no">02</span>
+    <div class="vt">密約</div>
+    <div class="meta">4 PANELS<br>16:9<br>FILM NOIR</div>
+  </aside>
+
+  <div>
+    <div class="ep-head">
+      <h2>Episode 02｜《密約》<br>頂級團隊的協作法則與不順從契約</h2>
+      <p>這一話沒有城市夜景，只有一張桌子、兩個人，和一份要求對方挑戰自己的契約。光線收到最緊。</p>
+    </div>
+
+    <!-- P1 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">02 · 01</span>
+        <span class="shot"><span>景別</span> 中景</span>
+        <span class="name">桌前對峙</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e2p1.jpg" alt="昏暗會議室中，大樹教練雙手交疊坐在辦公桌前，以考驗的眼神審視對面的顧問。" loading="lazy" width="1600" height="900">
+        <span class="sfx small tl">凝結⋯⋯</span>
+        <figcaption>昏暗專注的會議室，雙手交疊坐在辦公桌前，眼神嚴肅且帶著考驗的意圖審視對面。Film noir 打光。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>如果你只是來順著我、說我好話的，那我們的合作就到此為止。</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Medium shot of a serious Taiwanese male business mentor seated at a dark executive desk, hands clasped, intense demanding gaze, gloomy sleek boardroom, realistic Japanese manga style, cinematic film noir lighting --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P2 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">02 · 02</span>
+        <span class="shot"><span>景別</span> 側視雙人鏡頭</span>
+        <span class="name">顧問的回擊與不順從</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e2p2.jpg" alt="側視雙人鏡頭，顧問向前傾身推開筆記本，與大樹教練直視對望。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tr">啪！</span>
+        <figcaption>顧問毫不退縮地向前傾身，推開手中的筆記本，眼神直視教練，展現強烈的直言不諱。</figcaption>
+      </figure>
+      <div class="lines right">
+        <div class="bubble bubble--advisor">
+          <span class="who">策略顧問</span>
+          <p>教練，我會扮演最犀利的挑戰者！你的網狀思考跳得再快，我也要把問題釘住！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Side-profile shot of two men in an intense business discussion, consultant pushing a notebook across a table with unwavering determination, intense eye contact, realistic Japanese comic style, dramatic lighting --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P3 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">02 · 03</span>
+        <span class="shot"><span>景別</span> 特寫</span>
+        <span class="name">不順從契約成立</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e2p3.jpg" alt="桌面上簽署完成的契約文件特寫，背景是大樹教練欣賞的微笑。" loading="lazy" width="1600" height="900">
+        <span class="sfx big br">立約！</span>
+        <figcaption>桌面上「不順從契約」的文件特寫，鋼筆與朱紅印記，背景虛化中是教練欣賞而深刻的微笑。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--shout">
+          <span class="who">大樹教練</span>
+          <p>好！如果你覺得我的想法不夠好，直接挑戰我！這才是真正的頂級協作！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Close-up on a signed business contract document titled 'Non-Compliance Agreement' on a dark wooden desk, blurry background showing an approving smile from a Taiwanese business mentor, realistic Japanese manga style --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P4 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">02 · 04</span>
+        <span class="shot"><span>景別</span> 科技介面中景</span>
+        <span class="name">雙保險系統啟動</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e2p4.jpg" alt="兩人之間浮現半透明科技介面，顯示問題池與專案接力包兩個模組。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tr">鎖定！</span>
+        <figcaption>兩人面前浮現半透明的「問題池」與「專案接力包」介面，把網狀思考的精華精確分類存檔。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>建立「問題池」與「接力包」！確保任何跳躍思考中的智慧精華，零流失！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Futuristic holographic workflow screen floating between two businessmen, showing text blocks labeled 'Problem Pool' and 'Handover Package', glowing blue and white neon elements, realistic Japanese manga style --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+  </div>
+</article>
+
+<section class="beat">
+  <blockquote>不能當戰友，也可以當朋友。</blockquote>
+  <cite>EP02 密約 · 協作法則</cite>
+</section>
+
+<!-- ================= EPISODE 03 ================= -->
+<article class="episode" id="ep03">
+  <aside class="rail" aria-hidden="true">
+    <span class="no">03</span>
+    <div class="vt">靈魂</div>
+    <div class="meta">5 PANELS<br>16:9<br>WARM GOLD</div>
+  </aside>
+
+  <div>
+    <div class="ep-head">
+      <h2>Episode 03｜《靈魂》<br>AI 天才兒童與傾聽者的孤獨</h2>
+      <p>這一話把 AI 從工具降格，也從工具升格——它是秒級切換的天才，也是無法替你承擔的兒童。光線從冷藍轉成金。</p>
+    </div>
+
+    <!-- P1 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">03 · 01</span>
+        <span class="shot"><span>景別</span> 中景</span>
+        <span class="name">深夜螢幕與孤獨</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e3p1.jpg" alt="深夜昏暗辦公室，大樹教練獨自凝視筆電螢幕，螢幕光映在眼中，背後是模糊的都市夜景。" loading="lazy" width="1600" height="900">
+        <span class="sfx small tr">微光⋯⋯</span>
+        <figcaption>深夜辦公室，光線昏暗。獨自凝視筆電螢幕，螢幕倒影中露出深沉而溫柔的眼神，背後是都市寂靜的夜景。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--think">
+          <span class="who">大樹教練 · 內心獨白</span>
+          <p>每個人都渴望被聽見，但真正願意停下來、好好聽你說話的人……太少了。創業者的孤獨，往往無人能訴。</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Medium shot of a thoughtful Taiwanese male business mentor in his 40s sitting alone in a dark sleek office late at night, glowing laptop screen reflecting in his eyes, city lights blurred in background, dramatic melancholic lighting, realistic Japanese seinen manga style, high detail --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P2 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">03 · 02</span>
+        <span class="shot"><span>景別</span> 全景與全息光影</span>
+        <span class="name">天才的角色幻化</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e3p2.jpg" alt="大樹教練被藍色全息剪影環繞，幻化出律師、行銷專家、顧問等多重專業角色。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tl">閃耀！</span>
+        <figcaption>AI 的虛擬全息光影在空氣中交織，幻化出律師、行銷專家、高階顧問等多重角色的剪影，圍繞著大樹教練。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>AI 在極短時間內是一個「天才」！它能秒級切換成任何專業角色，提供最強大的腦力支援！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>A Taiwanese male business leader surrounded by futuristic glowing blue holographic silhouettes representing various professional roles like lawyer, marketer, and strategist, awe-inspiring technological ambiance, realistic Japanese comic art style, neon cyan and gold --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P3 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">03 · 03</span>
+        <span class="shot"><span>景別</span> 中景特寫</span>
+        <span class="name">兒童的隱喻與責任</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e3p3.jpg" alt="全息光影凝聚成一個發光的孩童，牽著大樹教練的手，教練溫柔地看著它。" loading="lazy" width="1600" height="900">
+        <span class="sfx small tr">銘心</span>
+        <figcaption>全息光影凝聚成一個眼神純真卻聰慧的小孩角色，牽著大樹教練的手。教練眼神睿智而溫柔地看著它。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>但它也是個「兒童」！它可以給你無數完美的建議，卻無法替你承擔結果、替你過你的人生。責任，終究在你自己身上！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Medium close-up of a Taiwanese male mentor looking gently at a glowing ethereal child persona standing beside him, metaphor for AI as a gifted child, warm rim lighting, deep emotional resonance, realistic Japanese manga style, detailed vector line art --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P4 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">03 · 04</span>
+        <span class="shot"><span>景別</span> 特寫 · 資料節點</span>
+        <span class="name">智慧整理器</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e3p4.jpg" alt="金色立體幾何資料結構在黑暗中浮動交錯，象徵被整理成形的人生智慧。" loading="lazy" width="1600" height="900">
+        <span class="sfx big br">凝結！</span>
+        <figcaption>企業家的生命歷程、父母教誨與創業智慧，被整理成一道道閃耀金色光芒的立體幾何金屬圖譜。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>AI 的最高境界不是替你寫公務文案，而是作為一個完美的「傾聽者」，幫企業家把混亂的思考梳理成傳世的智慧金庫！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Close-up shot of glowing golden geometric memory data structures floating seamlessly, symbolizing structured human wisdom and strategy, dark background with golden light particles, realistic Japanese anime comic style, cinematic detail --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P5 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">03 · 05</span>
+        <span class="shot"><span>景別</span> 仰角中景</span>
+        <span class="name">靈魂覺醒</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e3p5.jpg" alt="仰角鏡頭，大樹教練站在高處，身後泛起金色光暈，眼神穿透迷霧。" loading="lazy" width="1600" height="900">
+        <span class="sfx huge ctr">靈魂覺醒！</span>
+        <figcaption>站立於高處，神情充滿教育者的啟發性與暖意，眼神閃耀著穿透迷霧的精光，身後金色光暈。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--shout">
+          <span class="who">大樹教練</span>
+          <p>它不是取代人的工具，而是帶領企業家穿越孤獨、活出真我的靈魂夥伴！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Low angle shot of a charismatic Taiwanese male business mentor looking inspired and determined, soft golden glow behind him, intense dark eyes filled with wisdom, realistic Japanese manga style, epic portrait --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+  </div>
+</article>
+
+<section class="beat">
+  <blockquote>買了會員卡，肌肉不會自己長出來。</blockquote>
+  <cite>EP04 真相 · 健身房模型</cite>
+</section>
+
+<!-- ================= EPISODE 04 ================= -->
+<article class="episode" id="ep04">
+  <aside class="rail" aria-hidden="true">
+    <span class="no">04</span>
+    <div class="vt">真相</div>
+    <div class="meta">5 PANELS<br>16:9<br>BLACK &amp; RED</div>
+  </aside>
+
+  <div>
+    <div class="ep-head">
+      <h2>Episode 04｜《真相》<br>健身房模型與「不被信任」的終極懲罰</h2>
+      <p>最不客氣的一話。沒有人管你，所以懲罰不是罰則，是別人默默不再把機會給你。</p>
+    </div>
+
+    <!-- P1 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">04 · 01</span>
+        <span class="shot"><span>景別</span> 雙重曝光 · 中景</span>
+        <span class="name">健身房與 BNI 重疊模型</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e4p1.jpg" alt="雙重曝光畫面，頂級健身房器材與商務交流會剪影交織在大樹教練身後，他雙手環胸。" loading="lazy" width="1600" height="900">
+        <span class="sfx small tl">呼沉⋯⋯</span>
+        <figcaption>背景將頂級健身房的重型器材與 BNI 商務交流會的剪影交織在一起。大樹教練雙手環胸，冷靜地看著這一切。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>BNI 就像一家頂級健身房。器材、教練、系統通通在那裡，但你買了會員卡，並不代表肌肉會自己長出來！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>A Taiwanese male business coach in a dark suit standing calmly, double exposure background combining high-end gym equipment and corporate business networking silhouette, realistic Japanese manga style, high contrast shading --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P2 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">04 · 02</span>
+        <span class="shot"><span>景別</span> 中特寫</span>
+        <span class="name">知道與願意的鴻溝</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e4p2.jpg" alt="大樹教練伸出一根手指直指鏡頭，神情務實犀利，背景放射速度線。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tr">撼動！</span>
+        <figcaption>伸出一根手指指向鏡頭，神情務實而犀利，眼神中透出看穿人性的透徹。黑紅強調色。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>大家都知道身材好有多棒，但願意每天按時鍛鍊的人有多少？「知道」與「願意承受成長的痛苦」，中間隔著巨大的鴻溝！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Medium close-up of a Taiwanese male coach pointing one finger forward directly at the camera, stern realistic expression, intense piercing eyes, realistic Japanese comic art style, speed lines background, black and red accents --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P3 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">04 · 03</span>
+        <span class="shot"><span>景別</span> 巨幅眼神特寫</span>
+        <span class="name">創業者的叛逆真相</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e4p3.jpg" alt="大樹教練眼部巨幅特寫，眼神如鷹隼，集中速度線爆發，紅色邊光。" loading="lazy" width="1600" height="900">
+        <span class="sfx huge ctr">真相！</span>
+        <figcaption>集中速度線爆發。眼神如鷹隼般銳利，透露出對創業家心理的精準洞察。黑白水墨加一道紅色邊光。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--shout">
+          <span class="who">大樹教練</span>
+          <p>會出來創業的人，骨子裡最討厭的就是「被管」！強迫與壓迫的管理在創業家身上絕對不會奏效！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Extreme close-up on the sharp eyes of a Taiwanese male business leader, dark intense gaze, fierce anime speed lines radiating outward, dramatic manga black-and-white ink style with sharp red rim light --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P4 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">04 · 04</span>
+        <span class="shot"><span>景別</span> 微觀細節特寫</span>
+        <span class="name">不被信任的懲罰</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e4p4.jpg" alt="黑色金屬檯面上發光的金色誠信印記，背景是名片交接的微光剪影。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tr">戒律！</span>
+        <figcaption>商務名片交接、準時出席、言行一致的細節微光，圍繞著誠信的金色徽章。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>在頂級系統裡沒有人管你，你管好你自己！「不被信任，就是創業家最大的懲罰！」</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Close-up shot of a golden seal of trust glowing on a dark metallic surface, subtle business handover silhouettes in background, dramatic lighting, realistic Japanese manga style --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P5 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">04 · 05</span>
+        <span class="shot"><span>景別</span> 背影與轉身</span>
+        <span class="name">言行一致的背影</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e4p5.jpg" alt="大樹教練轉身走入昏暗長廊，背影挺拔，肩線被邊光勾勒。" loading="lazy" width="1600" height="900">
+        <span class="sfx small tl">沉響⋯⋯</span>
+        <figcaption>轉身離去，背影挺拔，長廊透視延伸至遠處，留下令人省思的強烈張力。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>信任與生意，都不是求來的，而是你在每一次言行一致中，為自己贏得的！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Over-the-shoulder shot of a stylish Taiwanese male business mentor walking away down a dark corridor, strong silhouette, rim lighting highlighting his shoulders, realistic Japanese manga style --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+  </div>
+</article>
+
+<section class="beat">
+  <blockquote>因何而來，你就會為何而去。</blockquote>
+  <cite>EP05 分水嶺 · 組織規律</cite>
+</section>
+
+<!-- ================= EPISODE 05 ================= -->
+<article class="episode" id="ep05">
+  <aside class="rail" aria-hidden="true">
+    <span class="no">05</span>
+    <div class="vt">分水嶺</div>
+    <div class="meta">5 PANELS<br>16:9<br>RAIN &amp; GOLD</div>
+  </aside>
+
+  <div>
+    <div class="ep-head">
+      <h2>Episode 05｜《分水嶺》<br>因何而來，為何而去——戰友與朋友的界線</h2>
+      <p>收束的一話。人情可以溫暖，資源配置必須冷靜；離開不是失敗，但時間得留給還在打仗的人。</p>
+    </div>
+
+    <!-- P1 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">05 · 01</span>
+        <span class="shot"><span>景別</span> 遠景與背影</span>
+        <span class="name">離別與平靜</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e5p1.jpg" alt="雨夜辦公室，一位夥伴的剪影走出大門，大樹教練靜靜佇立在窗邊。" loading="lazy" width="1600" height="900">
+        <span class="sfx small tr">靜寂⋯⋯</span>
+        <figcaption>雨夜的窗邊，一位夥伴轉身走出大門的剪影，大樹教練靜靜佇立在辦公室內，眼神沉穩而冷靜。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--think">
+          <span class="who">大樹教練 · 內心獨白</span>
+          <p>人生充滿疾病、家庭與事業的變故。夥伴的離開並不代表信念的崩塌，絕不能把離會解讀為團隊的失敗。</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Wide shot of a modern office space at night, one business partner silhouetted exiting the door, Taiwanese male mentor standing quietly near window, rain outside, moody cinematic lighting, realistic Japanese manga style --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P2 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">05 · 02</span>
+        <span class="shot"><span>景別</span> 光影金字塔特寫</span>
+        <span class="name">組織的必然規律</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e5p2.jpg" alt="大樹教練身旁浮現金色全息金字塔，分為逐層縮小的三個層級。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tl">規律！</span>
+        <figcaption>身後浮現「20% × 20% × 20%」逐層縮小的金字塔全息數據光影，資料線連結各層。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>主動學習、主動分享、持續貢獻的人，在任何組織中都是金字塔頂端的極少數。這是組織運作的必然規律！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>A Taiwanese male business leader with a floating golden holographic triangle pyramid divided into 20% tier segments, dark sleek background, highly detailed futuristic interface, realistic Japanese comic style --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P3 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">05 · 03</span>
+        <span class="shot"><span>景別</span> 中景與暖色光</span>
+        <span class="name">因何而來，為何而去</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e5p3.jpg" alt="暖金色陽光斜射進會議室，大樹教練注視著桌前幾位核心夥伴。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tr">凝聚！</span>
+        <figcaption>注視著桌前幾位核心夥伴，眼神充滿溫度與堅定力量。暖金色斜光穿過深色窗框。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>銘記這句話：「因何而來，你就會為何而去」！當初吸引他加入的初衷與價值若在，團隊的魂就在！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Medium shot of a Taiwanese male business mentor looking at his core team with warmth and determination, warm golden sunlight streaming through dark boardroom window, inspiring atmosphere, realistic Japanese manga style --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P4 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">05 · 04</span>
+        <span class="shot"><span>景別</span> 特寫手勢</span>
+        <span class="name">劃清界線的胸懷</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e5p4.jpg" alt="大樹教練攤開雙手掌心向上，一道斜向光線把畫面切成明暗兩半。" loading="lazy" width="1600" height="900">
+        <span class="sfx big tr">劃界！</span>
+        <figcaption>攤開雙手，展現出極寬廣的胸懷與格局。一道斜光把畫面切成明暗兩半。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble">
+          <span class="who">大樹教練</span>
+          <p>理念不合、方向不同，「不能當戰友，也可以當朋友」！人情可以溫暖，但資源配置必須極度冷靜與精準！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Close-up shot of a Taiwanese male leader opening his hands with open charismatic gesture, dramatic lighting separating light and shadow, realistic Japanese manga line art --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- P5 -->
+    <section class="block">
+      <div class="slug">
+        <span class="idx">05 · 05</span>
+        <span class="shot"><span>景別</span> 仰角高潮特寫</span>
+        <span class="name">戰友至上</span>
+      </div>
+      <figure class="art">
+        <img src="assets/panels/e5p5.jpg" alt="大樹教練指向沙盤核心，眼神冷酷而深情，周圍是流動的光軌。" loading="lazy" width="1600" height="900">
+        <span class="sfx huge ctr">戰友至上！</span>
+        <figcaption>指向沙盤核心，眼神閃爍著冷酷而深情的領袖光芒，四周流動著能量光軌。</figcaption>
+      </figure>
+      <div class="lines">
+        <div class="bubble bubble--shout">
+          <span class="who">大樹教練</span>
+          <p>我們最寶貴的時間與極致資源，必須毫無保留地留給正在一起承擔責任、一起並肩打仗的「戰友」！</p>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>繪圖提示詞 · MIDJOURNEY / FLUX</summary>
+        <div class="prompt-body">
+          <pre>Dynamic close-up of a Taiwanese male business general pointing forward, fierce determination in his eyes, background showing energetic light trails, realistic Japanese manga style, epic leadership pose --ar 16:9 --v 6.0</pre>
+          <button class="copy" type="button">複製提示詞</button>
+        </div>
+      </details>
+    </section>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <h2>第一部完</h2>
+    <div class="next">
+      <article><span class="n">EP 06</span><h3>待撰</h3><p>五話交代完系統為什麼存在。下一部要處理的是它怎麼被執行。</p></article>
+      <article><span class="n">EP 07–10</span><h3>待撰</h3><p>腳本到位後可直接續排進這一頁，角色錨點沿用不變。</p></article>
+      <article><span class="n">製作備註</span><h3>沿用規格</h3><p>16:9 分鏡、日式寫實青年漫畫、墨黑 × 金 × 朱紅效果字。</p></article>
+    </div>
+  </div>
+  <div class="colophon">
+    <span>大樹教練 · 企業成長條漫</span>
+    <span>EP01–EP05 · 24 PANELS · 16:9</span>
+    <span>日式寫實青年漫畫風格</span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* reading progress */
+var bar = document.getElementById('bar');
+function prog(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+}
+addEventListener('scroll', prog, {passive:true}); prog();
+
+/* panel reveal */
+var blocks = document.querySelectorAll('.block');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+  blocks.forEach(function(b){ io.observe(b); });
+} else {
+  blocks.forEach(function(b){ b.classList.add('in'); });
+}
+
+/* read / script mode */
+var mr = document.getElementById('m-read'), ms = document.getElementById('m-script');
+function setMode(m){
+  document.body.dataset.mode = m;
+  mr.setAttribute('aria-pressed', String(m === 'read'));
+  ms.setAttribute('aria-pressed', String(m === 'script'));
+  document.querySelectorAll('details.prompt').forEach(function(d){ d.open = (m === 'script'); });
+  try { localStorage.setItem('daisu-mode', m); } catch(e){}
+}
+mr.addEventListener('click', function(){ setMode('read'); });
+ms.addEventListener('click', function(){ setMode('script'); });
+try { var saved = localStorage.getItem('daisu-mode'); if (saved) setMode(saved); } catch(e){}
+
+/* copy prompt */
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var txt = btn.parentNode.querySelector('pre').textContent;
+    var done = function(){
+      btn.textContent = '已複製 ✓'; btn.dataset.done = '1';
+      setTimeout(function(){ btn.textContent = '複製提示詞'; btn.dataset.done = '0'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt, done); });
+    } else { fallback(txt, done); }
+  });
+});
+function fallback(txt, cb){
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); cb(); } catch(e){}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
